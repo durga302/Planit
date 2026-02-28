@@ -1,0 +1,7 @@
+admin : planit
+pswd : planit
+
+git updation :
+        git add .
+        git commit -m "Updated feature"
+        git push
