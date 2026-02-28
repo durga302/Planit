@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Plans</title>
+    <style>
+        /* General Page Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001b29;
+            /* Background color */
+            color: #0ef;
+            /* Font color */
+            line-height: 1.6;
+        }
+
+        h3 {
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            padding-top: 50px;
+        }
+
+        /* Header Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan, 0 0 100px cyan, 0 0 200px cyan;
+        }
+
+        .btn:active {
+            background-color: #0aa;
+            color: #001b29;
+        }
+
+        .top-left-btn {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+        }
+
+        .view-plans-btn {
+            position: absolute;
+            top: 36px;
+            right: 86px;
+        }
+
+        /* Study Plan Container */
+        .study-plan {
+            position: relative;
+            /* Position context for delete button */
+            margin: 20px auto;
+            padding: 15px;
+            border: 1px solid #0ef;
+            border-radius: 8px;
+            box-shadow: 0px 2px 8px rgba(0, 238, 255, 0.2);
+            background-color: rgb(3, 76, 112);
+            width: 80%;
+        }
+
+        .study-plan h2 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-size: 28px;
+        }
+
+        .study-plan p {
+            margin: 10px 0;
+            font-size: larger;
+        }
+
+        .study-plan .due-date {
+            font-style: italic;
+        }
+
+        .study-plan ul {
+            padding-left: 20px;
+        }
+
+        .empty-message {
+            text-align: center;
+            margin: 20px;
+            font-size: large;
+        }
+
+        /* Delete Icon Styling */
+        .delete-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #001b29;
+            color: #0ef;
+            border: 1px solid #0ef;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .delete-icon:hover {
+            background-color: #00c3e8;
+            color: #001b29;
+            transform: scale(1.1);
+        }
+
+        .delete-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #0ef;
+        }
+
+        .delete-icon:hover svg {
+            fill: #001b29;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="btn top-left-btn">Back</a>
+    <!-- Add Plan Button -->
+    <a href="{% url 'addstudyplan' %}" class="btn view-plans-btn">+ Add New Plan</a>
+
+    <h1>Your Plans</h1>
+
+    {% for plan in study_plans %}
+    <div class="study-plan">
+        <!-- Delete Icon -->
+        <a href="{% url 'deletestudyplan' plan.id %}" class="delete-icon" title="Delete Plan">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6v12m8-12v12m-4-6v6m-7.5-6l1.5 8h11l1.5-8M19 6l-1-3H6l-1 3" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </a>
+
+        <h2>{{ plan.subject }}</h2>
+        <p>{{ plan.description }}</p>
+        <p class="due-date">
+        <h3>Due Date:</h3> {{ plan.due_date|date:"F j, Y, g:i a" }}</p>
+
+        <h3>Tasks:</h3>
+        <ul>
+            {% for task in plan.get_tasks %}
+            <li>{{ task }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    {% empty %}
+    <p class="empty-message">No study plans found. Add one now!</p>
+    {% endfor %}
+</body>
+
+</html>

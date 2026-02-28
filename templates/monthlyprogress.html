@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Progress</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Page Styling */
+        body {
+            background-color: #001b29;
+            color: #0ef;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: #0ef;
+        }
+
+        /* Grid container for two-column layout */
+        .progress-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 20px; /* Space between columns */
+            padding: 20px;
+        }
+
+        .progress-box {
+            padding: 20px;
+            border: 2px solid #0ef;
+            border-radius: 10px;
+            background: rgb(255, 255, 255); /* Semi-transparent */
+            color:#ffffff;
+            text-align: center;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .progress-container {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+        }
+        /* Back Button Styling */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #001b29; /* Font color */
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            padding: 10px 15px;
+            border: 1px solid #0ef; /* Border color */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 238, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+        /* .back-button svg {
+            width: 16px;
+            height: 16px;
+            fill: #0ef;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover svg {
+            transform: translateX(-3px);
+        } */
+
+        .back-button.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="{% url 'index' %}" class="back-button">
+        {% comment %} <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+        </svg>  {% endcomment %}
+        Back
+    </a>
+    <h1>Your Progress</h1>
+
+    {% if user %}
+        <h2>Welcome, {{ user.username }}!</h2>
+
+        <div class="progress-container">
+            <!-- Weekly Progress Box (Left Side) -->
+            <div class="progress-box">
+                <h3>📆 Weekly Progress</h3>
+                <canvas id="weeklyProgressChart"></canvas>
+            </div>
+
+            <!-- Monthly Progress Box (Right Side) -->
+            <div class="progress-box">
+                <h3>📅 Monthly Progress</h3>
+                <canvas id="monthlyProgressChart"></canvas>
+            </div>
+        </div>
+
+        <script>
+            // Monthly Progress Data
+            var monthlyLabels = [{% for item in monthly_progress %}"{{ item.month }} {{ item.year }}",{% endfor %}];
+            var monthlyData = [{% for item in monthly_progress %}{{ item.percentage }},{% endfor %}];
+
+            var ctxMonthly = document.getElementById('monthlyProgressChart').getContext('2d');
+            new Chart(ctxMonthly, {
+                type: 'bar',
+                data: {
+                    labels: monthlyLabels,
+                    datasets: [{
+                        label: 'Monthly Progress (%)',
+                        data: monthlyData,
+                        backgroundColor: 'rgba(14, 239, 239, 0.5)',
+                        borderColor: 'rgba(14, 239, 239, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+
+            // Weekly Progress Data
+            var weeklyLabels = [{% for item in weekly_progress %}"Week {{ item.week_start }}",{% endfor %}];
+            var weeklyData = [{% for item in weekly_progress %}{{ item.percentage }},{% endfor %}];
+
+            var ctxWeekly = document.getElementById('weeklyProgressChart').getContext('2d');
+            new Chart(ctxWeekly, {
+                type: 'line',
+                data: {
+                    labels: weeklyLabels,
+                    datasets: [{
+                        label: 'Weekly Progress (%)',
+                        data: weeklyData,
+                        backgroundColor: 'rgba(14, 239, 239, 0.5)',
+                        borderColor: 'rgba(14, 239, 239, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        </script>
+
+    {% else %}
+        <p>Please log in to view your progress.</p>
+        <a href="{% url 'login' %}" style="color: #0ef;">Log in here</a>
+    {% endif %}
+</body>
+</html>

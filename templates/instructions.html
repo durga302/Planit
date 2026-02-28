@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Field and Subfield</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #001b29;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0ef;
+        }
+        h2{
+            text-align: center;
+            color:#001b29;
+        }
+
+        #instructions {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color:rgb(235, 233, 233);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #instructions ul {
+            padding-left: 20px;
+        }
+
+        #instructions ul li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color:rgb(2, 71, 105);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color:#0ef;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Back Button Styles */
+        .back-button {
+            position: absolute;
+            top: 50px;
+            left: 40px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            border: none;
+            padding: 10px 15px;
+            font-size: 17px;
+            font-weight:bold;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+    </style>
+    <script>
+        // JavaScript to update subfields based on selected field
+        function updateSubfields() {
+            const fieldSelect = document.getElementById('field');
+            const subfieldSelect = document.getElementById('subfield');
+            const subfields = {{ subfields | safe }};  // The subfields data passed from Django
+
+            // Get the selected field
+            const selectedField = fieldSelect.value;
+
+            // Clear current subfield options
+            subfieldSelect.innerHTML = '<option value="">--Select Subfield--</option>';
+
+            // If a field is selected, update the subfields dropdown
+            if (selectedField && subfields[selectedField]) {
+                subfields[selectedField].forEach(function(subfield) {
+                    const option = document.createElement('option');
+                    option.value = subfield;
+                    option.textContent = subfield;
+                    subfieldSelect.appendChild(option);
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <a href="javascript:history.back()" class="back-button">Back</a>
+    <h1>Welcome to the Mock Test</h1>
+
+    <!-- Instructions Section -->
+    <div id="instructions">
+        <h2>Instructions</h2>
+        <ul>
+            <li>The test will consist of 10 random questions based on your selected field and subfield.</li>
+            <li>Each question has four options, and you must select the correct one.</li>
+           
+            <li>Once you submit the test, you will see your total score.</li>
+            <li>Click on "See Performance" to review your answers and the correct answers.</li>
+        </ul>
+    </div>
+
+    <!-- Form Section -->
+    <form action="/test/" method="GET">
+        <label for="field">Field:</label>
+        <select name="field" id="field" required onchange="updateSubfields()">
+            <option value="">--Select Field--</option>
+            {% for field in fields %}
+                <option value="{{ field }}">{{ field }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="subfield">Subfield:</label>
+        <select name="subfield" id="subfield" required>
+            <option value="">--Select Subfield--</option>
+            <!-- Subfields will be dynamically populated based on the selected field -->
+        </select>
+
+        <button type="submit">Start Test</button>
+    </form>
+
+    <footer>
+        All the best!
+    </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plans</title>
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+
+        } */
+        a{
+            text-decoration: none;
+        }
+
+        .list-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: #007bff;
+            transition: background-color 0.3s;
+        }
+
+        .list-item:hover {
+            background-color: #f9f9f9;
+            text-decoration: none;
+        }
+
+        .button-link {
+            text-decoration: none;
+            color: #fff;
+            background-color: #007bff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .button-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Your Plans</h1>
+    <ul>
+        {% for plan in plans %}
+        <li>
+            <a class="list-item" href="{% url 'studyplandetails' plan.id %}">
+                <span>{{ plan.subject }}</span>
+                <span>{{ plan.due_date|date:"M d, Y H:i" }}</span>
+            </a>
+        </li>
+        {% empty %}
+        <li>No plans available.</li>
+        {% endfor %}
+    </ul>
+ 
+</body>
+</html>

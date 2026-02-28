@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+  body{
+    background:#001b29;
+  }
+    .edit-profile-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+      background-color: #001b29;
+      border-radius: 10px;
+      /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);  */
+    }
+
+    label{
+      color: #0ef;
+      text-align: left;
+
+    }
+    h2{
+      color: #0ef;
+      font-weight:bold;
+      padding-bottom:5%;
+    }
+
+    .edit-profile-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      /* border: 1px solid #ccc; */
+    }
+
+    .btn-submit {
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border-color:#0ef;
+      margin-top: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 5px #0ef,
+            0 0 25px #0ef
+    }
+
+    .btn-submit:hover {
+      /* background-color: #0056b3; */
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+    }
+      .back-button {
+      position: fixed;
+      /* top: 20px; */
+      /* left: 20px;  */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      padding: 10px 15px;
+      left:20%;
+      top:10%;
+      border-radius: 8px;
+      /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+      transition: all 0.3s ease;
+      box-shadow: 0 0 5px #0ef,
+            0 0 25px #0ef
+    }
+
+    .back-button:hover {
+      background-color: #0ef;
+      transform: translateX(-5px);
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+    }
+    .back-button svg {
+      width: 16px;
+      height: 16px;
+      fill: #333;
+      transition: transform 0.3s ease;
+    }
+
+    .back-button:hover svg {
+      transform: translateX(-3px);
+    }
+    /* Back Button Hidden When Scrolled */
+    .back-button.hidden {
+            display: none;
+        }
+
+.delete-button {
+  background: linear-gradient(90deg, #0ef, #00aaff);
+  border: none;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+  position: relative; /* Adjust based on parent positioning */
+  top: 50%;
+  left: 350px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease-in-out;
+}
+
+.delete-button:hover {
+  background: rgba(255, 0, 0, 0.1); /* Light red hover effect */
+}
+
+.delete-button svg {
+  color: #ff3b30; /* Red color for delete icon */
+  width: 24px;
+  height: 24px;
+  transition: color 0.3s ease-in-out;
+}
+
+.delete-button:hover svg {
+  color: #ff0000; /* Brighter red on hover */
+}
+
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 90%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #ddd;
+}
+  </style>
+</head>
+<body>
+<a href="{% url 'profile' %}" class="back-button">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+    </svg> 
+</a>
+
+<section class="edit-profile-container">
+    <h2>Edit Your Profile</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            {% if profile.image %}
+                <img id="profile-image" src="{{ profile.image.url }}" alt="Profile Image" class="profile-image">
+                <!-- Delete Button Inside Form -->
+                <button type="button" id="delete-image-btn" class="delete-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M3 6h18v2H3V6zm2 3h14v12H5V9zm5 3v6h2v-6h-2zm4 0v6h2v-6h-2z"/>
+                    </svg>
+                </button>
+                <input type="hidden" name="delete_image" id="delete-image-input" value="false">
+            {% else %}
+                <img src="{{ MEDIA_URL }}profile_images/default.jpeg" id="profile-image" style="width: 100px; height: 100px; border-radius: 50%; margin-bottom: 10px;">
+            {% endif %}
+            <input type="file" name="image" id="image">
+        </div>
+
+        <div>
+            <label for="username">Username:</label>
+            <input type="text" name="username" id="username" value="{{ profile.user.username }}">
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" value="{{ profile.user.email }}">
+        </div>
+        <div>
+            <label for="date_of_birth">Date of Birth:</label>
+            <input type="date" name="date_of_birth" id="date_of_birth" value="{{ profile.date_of_birth|date:'Y-m-d' }}">
+        </div>
+        <div>
+            <label for="gender">Gender:</label>
+            <input type="text" name="gender" id="gender" value="{{ profile.gender }}">
+        </div>
+
+        <button type="submit" class="btn-submit">Save Changes</button>
+    </form>
+</section>
+
+<!-- ✅ Fix JavaScript for Image Deletion -->
+<script>
+    document.getElementById("delete-image-btn").addEventListener("click", function() {
+        document.getElementById("profile-image").src = "{{ MEDIA_URL }}profile_images/default.jpeg"; // Change image instantly
+        document.getElementById("delete-image-input").value = "true"; // Set hidden input for backend
+    });
+</script>
+</body>
+
+</html>

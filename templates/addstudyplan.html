@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <title>Study Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #001b29; /* Background color */
+            color: #0ef; /* Font color */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Button styles */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+        .btn:active {
+            background-color: #009aa6;
+        }
+
+        /* Position "Back" button */
+        .top-left-btn {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+        }
+
+        /* Position "View Study Plans" button */
+        .view-plans-btn {
+            position: absolute;
+            top: 36px;
+            right: 86px;
+        }
+
+        .add-form {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: rgba(0, 27, 41, 0.9);
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 800px;
+        }
+        .add-form h1{
+            text-align: center;
+            padding-bottom: 20px;
+            
+        }
+
+        .add-form h1, .add-form h3 {
+            margin-bottom: 10px;
+            color: rgb(255, 255, 255);
+        }
+
+        .add-form input, .add-form textarea, .add-form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #0ef;
+            background-color: #001b29;
+            color: #0ef;
+        }
+
+        .add-form input::placeholder,
+        .add-form textarea::placeholder {
+            color: #0ef;
+        }
+
+        .add-form button {
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        .add-form button:hover {
+            text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+
+
+
+
+        /* 📅 Customize the input field */
+#due_date_picker {
+    
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    outline: none;
+}
+
+/* 📅 Change the calendar popup */
+.flatpickr-calendar {
+    background: rgba(90, 199, 239, 0.88);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(67, 207, 254, 0.88);
+    
+}
+
+/* 📅 Style the active date */
+.flatpickr-day.selected {
+    background: #001b29 !important;
+    color: #0ef !important;
+    border-radius: 50%;
+}
+
+/* 📅 Style today's date */
+.flatpickr-day.today {
+    border: 2px solid #001b29;
+    color: #001b29;
+}
+
+/* 📅 Style hovered date */
+.flatpickr-day:hover {
+    background: #0ef !important;
+    color: #000 !important;
+    border-radius: 50%;
+}
+
+.flatpickr-prev-month, .flatpickr-next-month {
+    background: none;
+    font-size: 20px;
+    color: #00ffcc;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="btn top-left-btn">Back</a>
+
+    <!-- View Study Plans Button -->
+    <a href="{% url 'studyplan' %}" class="btn view-plans-btn">View Study Plans</a>
+
+    <!-- Add Study Plan Form -->
+    <div class="card add-form">
+        <h1>Add Study Plan</h1>
+        <form action="{% url 'addstudyplan' %}" method="post">
+            {% csrf_token %}
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="description" placeholder="Description" required></textarea>
+           <input type="text" id="due_date_picker" name="due_date" required>
+
+
+            <h3>Tasks</h3>
+            <textarea name="tasks" placeholder="Enter tasks, separated by commas (e.g., Read Chapter 1, Solve exercises)" required></textarea>
+
+
+            <button type="submit">Add Plan</button>
+        </form>
+    </div>
+    <!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        flatpickr("#due_date_picker", {
+            enableTime: true,  // Allows time selection
+            dateFormat: "Y-m-d H:i",  // Format: YYYY-MM-DD HH:MM
+            minDate: "today",  // Prevents selecting past dates
+            time_24hr: true  // Uses 24-hour format
+        });
+    });
+</script>
+
+</body>
+</html>

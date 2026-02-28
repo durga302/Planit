@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+  body{
+    background:#001b29;
+  }
+    /* Add your styles here */
+    .profile-container {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+      background-color: #001b29;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    
+
+    .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 90%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 3px solid #ddd;
+}
+
+.profile-info {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.profile-item {
+    margin-bottom: 15px;
+}
+
+.profile-item strong {
+    font-size: 1rem;
+    color: rgba(0, 238, 255, 0.587);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.profile-value {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: normal;
+}
+h2{
+  color:#0ef;
+  font-weight:bold;
+  padding-bottom:10%;
+}
+
+    .button-link {
+      display: inline-block;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 20px;
+      box-shadow: 0 0 5px #0ef,
+      0 0 25px #0ef
+
+    }
+
+    .button-link:hover {
+      /* background-color: rgba(0, 238, 255, 0.699); */
+      color: black;
+      text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+    }
+    .back-button {
+      position: fixed;
+      /* top: 20px; */
+      /* left: 20px;  */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+      color:black;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      padding: 10px 15px;
+      left:20%;
+      top:10%;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 5px #0ef,
+            0 0 25px #0ef
+      
+    }
+
+    .back-button:hover {
+      /* background-color: #ddd; */
+      transform: translateX(-5px);
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+    }
+    .back-button svg {
+      width: 16px;
+      height: 16px;
+      fill: #333;
+      transition: transform 0.3s ease;
+    }
+
+    .back-button:hover svg {
+      transform: translateX(-3px);
+      
+    }
+    /* Back Button Hidden When Scrolled */
+    .back-button.hidden {
+            display: none;
+        }
+  </style>
+</head>
+<body>
+  <a href="{% url 'index' %}" class="back-button">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		  <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+		</svg> 
+		
+	  </a>
+    
+  <section class="profile-container">
+  <h2>Profile</h2>
+     <!-- Profile Image -->
+    {% if profile.image %}
+      <img src="{{ profile.image.url }}" alt="Profile Image" class="profile-image">
+    {% else %}
+      <img src="{{ MEDIA_URL }}profile_images/default.jpeg"  class="profile-image">
+    {% endif %}
+
+    <!-- User Information -->
+    <div class="profile-info">
+      <div class="profile-item">
+          <strong>Username:</strong>
+          <span class="profile-value">{{ profile.user.username }}</span>
+      </div>
+      <div class="profile-item">
+          <strong>Email:</strong>
+          <span class="profile-value">{{ profile.user.email }}</span>
+      </div>
+      <div class="profile-item">
+          <strong>Date of Birth:</strong>
+          <span class="profile-value">{{ profile.date_of_birth }}</span>
+      </div>
+      <div class="profile-item">
+          <strong>Gender:</strong>
+          <span class="profile-value">{{ profile.gender }}</span>
+      </div>
+  </div>
+
+    <!-- Edit Profile Button -->
+    <a href="{% url 'editprofile' %}" class="button-link">Edit</a>
+  </section>
+</body>
+</html>

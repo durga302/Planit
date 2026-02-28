@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #001b29;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0ef;
+            margin: 20px 0;
+        }
+
+        form {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: rgb(2, 71, 105);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        div {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: rgb(235, 233, 233);
+            border-radius: 6px;
+        }
+
+        p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #001b29;
+        }
+
+        label {
+            display: block;
+            margin: 5px 0;
+            font-size: 16px;
+            color: #001b29;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #001b29;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            box-shadow: 0 0 5px cyan,
+                        0 0 25px cyan,
+                        0 0 50px cyan,
+                        0 0 100px cyan,
+                        0 0 200px cyan;
+        }
+
+       
+
+        /* Back Button Styles */
+        .back-button {
+            position: absolute;
+            top: 50px;
+            left: 40px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            border: none;
+            padding: 10px 15px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .back-button:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+                        0 0 25px cyan,
+                        0 0 50px cyan,
+                        0 0 100px cyan,
+                        0 0 200px cyan;
+        }
+    </style>
+</head>
+<body>
+    <a href="javascript:history.back()" class="back-button">Back</a>
+    <h1>Answer the Questions</h1>
+    <form action="/result/" method="POST">
+        {% csrf_token %}
+        {% for question in questions %}
+            <div>
+                <p>{{ forloop.counter }}. {{ question.question_text }}</p>
+                <input type="hidden" name="question_ids" value="{{ question.id }}">
+                <label><input type="radio" name="answer_{{ question.id }}" value="{{ question.option1 }}" required> {{ question.option1 }}</label>
+                <label><input type="radio" name="answer_{{ question.id }}" value="{{ question.option2 }}" required> {{ question.option2 }}</label>
+                <label><input type="radio" name="answer_{{ question.id }}" value="{{ question.option3 }}" required> {{ question.option3 }}</label>
+                <label><input type="radio" name="answer_{{ question.id }}" value="{{ question.option4 }}" required> {{ question.option4 }}</label>
+            </div>
+        {% endfor %}
+        <button type="submit">Submit</button>
+    </form>
+   
+</body>
+</html>

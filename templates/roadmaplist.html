@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmaps</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <style>
+        /* General Styling */
+        body {
+            background: linear-gradient(135deg, #001b29, #012b42);
+            color: #0ef;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Header */
+        h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #0ef;
+            margin-bottom: 20px;
+        }
+
+        /* Folder Grid */
+        .folders {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 1000px;
+            padding: 10px;
+        }
+
+        /* Folder Cards */
+        .folder {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 238, 255, 0.2);
+            transition: 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .folder:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 238, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .folder a {
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #0ef;
+            flex-grow: 1;
+            text-align: left;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            font-size: 14px;
+            text-decoration: none;
+            color: black;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            box-shadow: 0 0 5px #0ef, 0 0 25px #0ef;
+        }
+
+        .back-button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .folders {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 10px;
+            }
+
+            .folder {
+                padding: 12px;
+            }
+
+            .folder a {
+                font-size: 0.95rem;
+            }
+
+            .delete-btn {
+                font-size: 18px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .folders {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .folder {
+                padding: 10px;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .folder a {
+                font-size: 0.9rem;
+            }
+
+            .delete-btn {
+                font-size: 16px;
+            }
+
+            .back-button {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+
+        /* Delete Icon Styling */
+        .folder {
+    position: relative; /* Ensures delete button is positioned correctly */
+}
+
+.delete-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: #001b29;
+    color: #0ef;
+    border: 1px solid #0ef;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.delete-icon:hover {
+    background-color: #00c3e8;
+    color: #001b29;
+    transform: scale(1.1);
+}
+
+.delete-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #0ef;
+}
+
+.delete-icon:hover svg {
+    fill: #001b29;
+}
+
+.createone{
+    text-decoration:none;
+    color:yellow;
+}
+    </style>
+</head>
+<body>
+
+    <a href="{% url 'index' %}" class="back-button">Back</a>
+    <h2>Your Roadmaps</h2>
+
+<div class="folders">
+    {% for roadmap in roadmaps %}
+    <div class="folder">
+        <a href="{% url 'roadmap_detail' roadmap.id %}">📂 {{ roadmap.title }}</a>
+        
+        <!-- Delete Form -->
+        <form action="{% url 'delete_roadmap' roadmap.id %}" method="post" style="display: inline;">
+    {% csrf_token %}
+    <button type="submit" class="delete-icon" title="Delete Plan">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M3 6h18M8 6v12m8-12v12m-4-6v6m-7.5-6l1.5 8h11l1.5-8M19 6l-1-3H6l-1 3" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+</form>
+
+    </div>
+    {% empty %}
+    <p>No roadmaps found. <a href="{% url 'create_roadmap' %}" class="createone">Create one</a>!</p>
+    {% endfor %}
+</div>
+
+
+
+
+</body>
+</html>

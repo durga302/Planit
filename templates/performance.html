@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #001b29;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0ef;
+            margin-top: 20px;
+        }
+
+        .performance-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: rgb(2, 71, 105);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .performance-container ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .performance-container li {
+            background-color: rgb(235, 233, 233);
+            color: #001b29;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .performance-container li p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .performance-container li strong {
+            color: #001b29;
+        }
+
+        /* Tick and Cross Styles */
+        .result-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-icon.correct {
+            color: #28a745; /* Green for correct */
+        }
+
+        .result-icon.wrong {
+            color: #dc3545; /* Red for wrong */
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Back Button Styles */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            border: none;
+            padding: 10px 15px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .back-button:hover {
+            box-shadow: 0 0 5px cyan,
+                        0 0 25px cyan,
+                        0 0 50px cyan,
+                        0 0 100px cyan,
+                        0 0 200px cyan;
+        }
+
+        .mp{
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            border: none;
+            padding: 10px 15px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="back-button">Back</a>
+     
+    <a href="{% url 'monthlyprogress' %}" class="mp">mp</a>
+    <h1>Performance Details</h1>
+    <div class="performance-container">
+        <ul>
+            {% for result in results %}
+                <li>
+                    <p><strong>Question:</strong> {{ result.question }}</p>
+                    <p><strong>Your Answer:</strong> {{ result.user_answer }}</p>
+                    <p><strong>Correct Answer:</strong> {{ result.correct_answer }}</p>
+                    
+                    <!-- Add Tick or Cross -->
+                    {% if result.user_answer == result.correct_answer %}
+                        <span class="result-icon correct">&#10003;</span> <!-- Green Tick -->
+                    {% else %}
+                        <span class="result-icon wrong">&#10007;</span> <!-- Red Cross -->
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <footer>
+        Keep learning and improving!
+    </footer>
+</body>
+</html>

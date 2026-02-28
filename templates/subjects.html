@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001b29;
+            color: #0ef;
+            line-height: 1.6;
+        }
+
+        .container1 {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .head1 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .glass-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 238, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 150px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 238, 255, 0.6);
+        }
+
+        .delete-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #0ef;
+            border: none;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .delete-button:hover {
+             box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            position: absolute;
+            top: 20px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+        }
+
+        .add-button {
+            position: absolute;
+            top: 36px;
+            right: 86px;
+        }
+
+        .button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+    </style>
+    <script>
+        function confirmDelete(subjectId) {
+            if (confirm("Are you sure you want to delete this subject? This will also delete all notes related to it.")) {
+                window.location.href = `/deletesubject/${subjectId}/`;
+            }
+        }
+    </script>
+</head>
+<body>
+    <a href="{% url 'index' %}" class="button back-button">Back</a>
+    <a href="{% url 'addsubject' %}" class="button add-button">+ Add Subject</a>
+
+    <div class="container1">
+        <h1 class="head1">Your Subjects</h1>
+        <div class="glass-container">
+            {% for subject in subjects %}
+                <div class="glass-card">
+                    <a href="{% url 'subjectnotes' subject.id %}">{{ subject.name }}</a>
+                    <form method="POST" action="{% url 'deletesubject' subject.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-button">X</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

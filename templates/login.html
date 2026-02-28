@@ -1,0 +1,250 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    * {  
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'poppins', sans-serif;
+    }
+
+    body {
+      color: rgb(248, 246, 246);
+
+
+    }
+
+    .login {
+
+      width: 100%;
+      justify-content: space-between;
+      height: 100vh;
+      /* background: url(static\images\img\1.jpg)no-repeat; */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 70px 10% 0;
+      background-color: #001b29;
+      justify-content: center;
+    }
+
+    .logincard {
+      background-color: transparent;
+      padding: 30px;
+      font-size: 13px;
+      font-weight: 13px;
+      border-right: 10px;
+
+      border-radius: 20px;
+      transition: background 0.5s, transform 0.5s;
+      box-shadow: 1px 1px 20px #012290f7,
+        1px 1px 40px #0053b8f7
+    }
+
+    .cardbody {
+      flex: 1 1 auto;
+      min-height: 1px;
+      /* padding: 1.25rem; */
+      padding: 1.75rem 1.5625rem;
+      padding-top: 1rem;
+    }
+
+    .cardtitle {
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+      margin-bottom: 1.125rem;
+      text-transform: capitalize;
+    }
+
+    .formgroup {
+      margin-bottom: 1rem;
+    }
+
+    .formcheck {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      /* Ensures even spacing between elements */
+    }
+
+    .forgotpass {
+      text-decoration: none;
+      margin-left: auto;
+      /* Pushes the link to the right */
+      color: #007bff;
+      /* Optional: Styling for the link */
+    }
+
+    .forgotpass:hover {
+      text-decoration: underline;
+    }
+
+    .formcontrol {
+      display: block;
+      width: 100%;
+      height: 2.875rem;
+      padding: 0.56rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1;
+      color:rgb(255, 255, 255);
+      background-color: #2A3038;
+      background-clip: padding-box;
+      border: 1px solid #2c2e33;
+      border-radius: 2px;
+    }
+
+    .logbtn {
+      width: 100%;
+      display: inline-block;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      /* Blue color */
+      color: #fff;
+      /* White text */
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 20px;
+      /* Padding for a nice button size */
+      border: none;
+      /* Removes default border */
+      border-radius: 5px;
+      /* Rounded corners */
+      cursor: pointer;
+      /* Pointer cursor on hover */
+      transition: background-color 0.3s, transform 0.2s;
+      /* Smooth hover effects */
+      text-align: center;
+    }
+
+    .logbtn:hover {
+      /* background-color: #0056b3; */
+      /* Darker blue on hover */
+      transform: scale(1.05);
+      /* Slightly enlarges button on hover */
+      box-shadow: 0 0 5px cyan,
+            0 0 5px cyan,0 0 30px cyan,
+            0 0 60px cyan,0 0 80px cyan
+    }
+
+    .logbtn:active {
+      background-color: rgba(0, 238, 255, 0.614);
+      /* Even darker blue on click */
+      transform: scale(0.98);
+      /* Slightly shrinks on click for a press effect */
+    }
+
+    .signup {
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 0;
+    }
+
+    .messages {
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .message.success {
+      background-color: #d4edda;
+      color: #155724;
+
+    }
+
+    .message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 50px;
+      left: 100px;
+      font-size: 16px;
+      text-decoration: none;
+      color: black;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+      text-decoration: none;
+      box-shadow: 0 0 5px #0ef,
+            0 0 25px #0ef
+     
+      
+    }
+
+
+    .back-button:hover {
+      /* color: white;
+      background-color: #0056b3; */
+      text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <section class="login">
+    <a href="{% url 'home' %}" class="back-button">
+      Back
+    </a>
+    <div class="logincard">
+      <div class="cardbody">
+        <h3 class="cardtitle">Login</h3>
+        <!-- Display messages -->
+        {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+          <p class="message {{ message.tags }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          <div class="formgroup">
+            <label for="username">Username</label>
+            <input type="text" class="formcontrol" name="username" id="username" required>
+          </div>
+          <div class="formgroup">
+            <label for="password">Password</label>
+            <input type="password" class="formcontrol" name="password" id="password" required>
+          </div>
+          <div class="formcheck">
+            <label class="form-check-label">
+              <input type="checkbox" class="form-check-input" name="remember_me"> Remember me
+            </label>
+            <a href="{% url 'forgot_password' %}" class="forgotpass">Forgot password?</a>
+
+          </div>
+          <div class="textcenter">
+            <button type="submit" class="logbtn">Login</button>
+          </div>
+          <p class="signup">Don't have an Account?<a href="{% url 'signup' %}"> Sign Up</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>

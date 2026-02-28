@@ -1,0 +1,794 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>PlanIt</title>
+
+  <!-- Vendor CSS -->
+  <link rel="stylesheet" href="{% static 'vendors/css/vendor.bundle.base.css' %}">
+  <link rel="stylesheet" href="{% static 'vendors/mdi/css/materialdesignicons.min.css' %}">
+
+  <!-- Main Style -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+  <style>
+    .sidebar-brand-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60px;
+      background-color: #f8f9fa;
+    }
+
+    .logo,
+    .logo-mini {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #0ef;
+    }
+
+    .logo-mini {
+      font-size: 1em;
+      margin-left: 10px;
+      /* Add some margin to separate the logos */
+    }
+
+
+
+    .quote-icon {
+      font-size: 3em;
+      color: #333;
+    }
+
+    .quote-text {
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    .createbtn {
+      display: inline-block;
+      background-color: #007bff;
+      /* Primary color */
+      color: #fff;
+      /* White text */
+      padding: 10px 20px;
+      /* Padding for the button */
+      font-size: 16px;
+      /* Font size */
+      font-weight: bold;
+      /* Bold text */
+      border: none;
+      /* Remove border */
+      border-radius: 5px;
+      /* Rounded corners */
+      text-align: center;
+      /* Center-align text */
+      text-decoration: none;
+      /* Remove underline */
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      /* Smooth transitions */
+    }
+
+    .createbtn:hover {
+      background-color: #0056b3;
+      /* Darker shade on hover */
+      transform: scale(1.05);
+      /* Slight zoom effect on hover */
+      text-decoration: none;
+      /* Keep text underline removed */
+    }
+
+    .createbtn:active {
+      background-color: #003d82;
+      /* Even darker shade when clicked */
+      transform: scale(0.98);
+      /* Slightly shrink on click */
+    }
+
+    .createbtn:focus {
+      outline: 2px solid #80bdff;
+      /* Accessible focus outline */
+      outline-offset: 2px;
+    }
+
+    .dashboard {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      background: #001b29;
+      padding: 40px;
+      /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .welcome {
+      font-style: italic;
+      font-size: 44px;
+      font-weight: bolder;
+      color: #0ef;
+    }
+
+    .quote {
+
+      margin-top: 80px;
+      font-size: 18px;
+      font-style: italic;
+      color: #ffffff;
+    }
+  
+    .author {
+
+      margin-top: 60px;
+      font-size: 16px;
+      font-weight: bold;
+      padding-left: 40%;
+      color: rgba(0, 238, 255, 0.605);
+    }
+
+    #head3 {
+
+      text-decoration: none;
+      /* Remove underline */
+      color: inherit;
+    }
+
+    #head3 h3 {
+      color: #0ef;
+    }
+
+    .form-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      /* Space between the input and button */
+      margin-bottom: 20px;
+      /* background: rgba(139, 239, 246, 0.635); */
+      border: 1px solid #001b29;
+      border-radius: 8px;
+      padding: 10px 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .task-input {
+      /* flex: 1; Makes the input take up the remaining space */
+      padding: 5px;
+      font-size: 16px;
+      color: #001b29;
+      border: 1px solid #001b29;
+      border-radius: 6px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .task-input::placeholder {
+      color: #666666;
+      /* Subtle placeholder text color */
+    }
+
+    .task-input:focus {
+      border-color: #0ef;
+      /* Darker shade of border on focus */
+      box-shadow: 0 0 5px rgba(0, 75, 97, 0.5);
+      /* Light glow effect */
+      outline: none;
+    }
+
+    .add-button {
+      padding: 10px 10px;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      /* Dark blue background */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .add-button:hover {
+      background: #004a63;
+      /* Lighter blue on hover */
+      transform: scale(1.05);
+      /* Slight zoom effect */
+    }
+
+    .add-button:active {
+      background: #00384a;
+      /* Even darker blue on click */
+      transform: scale(0.95);
+      /* Click effect */
+    }
+
+
+    .todo {
+      max-width: 600px;
+      /* margin: 20px auto; */
+      /* background: #f9f9f9; */
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .task-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      /* Align items to the top when wrapping */
+      flex-wrap: wrap;
+      /* Allow content to wrap to the next line */
+      padding: 10px 10px;
+      margin-bottom: 10px;
+      background: rgba(139, 239, 246, 0.635);
+      border: 1px solid #001b29;
+      border-radius: 8px;
+      transition: box-shadow 0.3s, transform 0.2s;
+      word-break: break-word;
+      /* Ensure long words break properly */
+    }
+
+    .task-list-item:hover {
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      /* Allow wrapping inside the label as well */
+      gap: 10px;
+      /* Space between the checkbox and text */
+      width: 100%;
+      /* Ensures the label spans the full width if needed */
+    }
+
+    .task-checkbox {
+      width: 15px;
+      height: 15px;
+      accent-color: #001b29;
+      /* Green color for the checkbox */
+      cursor: pointer;
+    }
+
+    .task-text {
+      font-size: 16px;
+      color: #000000;
+      margin: 0;
+      flex: 1;
+      /* Allows text to take the remaining space */
+      word-wrap: break-word;
+      /* Breaks long text to avoid overflow */
+    }
+
+    .task-text.completed {
+      text-decoration: line-through;
+      color: #001b29;
+    }
+
+    .remove-task {
+      font-size: 20px;
+      padding-left: 90%;
+      color: #001b29;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    .remove-task:hover {
+      color: #0ef;
+
+      text-decoration: none;
+    }
+
+
+    .sidebar {
+    display: none;
+}
+
+/* Show sidebar when it has the 'sidebar-open' class */
+.sidebar.sidebar-open {
+    display: block;
+}
+
+@media (min-width: 992px) {
+    .sidebar {
+        display: block; /* Sidebar is always visible on large screens */
+    }
+}
+
+
+#sidebarDropdown {
+  display: none;
+ 
+  position: absolute;
+  background:rgb(2, 77, 114);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  padding: 10px;
+  right: 10px;
+  top: 50px;
+  z-index: 1000;
+}
+
+#sidebarDropdown.show {
+  display: block;
+}
+
+#sidebarDropdown .dropdown-item {
+  display: block;
+  padding: 8px 15px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#sidebarDropdown .dropdown-item:hover {
+  color:#001b29;
+  background: linear-gradient(90deg, #0ef, #00aaff);
+}
+/* For large screens (992px and above), use a large font size */
+@media (min-width: 992px) {
+    .logo {
+        font-size: 3em; /* Adjust this size as per your preference */
+    }
+
+    .logo-mini {
+        font-size: 1.2em;
+    }
+}
+
+/* For smaller screens, use the current small size */
+@media (max-width: 991px) {
+    .logo {
+        font-size: 1.5em; /* Small size for mobile */
+    }
+
+    .logo-mini {
+        font-size: 1em;
+    }
+}
+
+
+
+.task-label {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Adds spacing between items */
+    justify-content: space-between; /* Aligns elements in one row */
+}
+
+.task-text {
+    margin: 0;
+    flex-grow: 1; /* Ensures the task text expands while keeping space for the delete icon */
+}
+
+.task-time {
+    display: block; /* Moves it to the next line */
+    color: #80d4ff; 
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+
+.task-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Ensures the delete button stays at the end */
+    width: 100%;
+}
+
+.task-text {
+    flex-grow: 1; /* Allows the text to take available space */
+    margin-left: 10px;
+}
+
+.remove-task {
+    font-size: 20px;
+    color: #001b29;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+    margin-left: auto; /* Pushes the delete button to the right */
+}
+
+.remove-task:hover {
+    color: #0ef;
+}
+
+
+
+
+
+
+  </style>
+
+
+</head>
+
+<body>
+  <div class="container-scroller">
+    <!-- Sidebar -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+      <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+        <div class="logo">P l a n i t</div>
+      </div>
+
+      <ul class="nav">
+        {% include 'navitemprofile.html' %}
+        <li class="nav-item menu-items">
+          <a class="nav-link" href="{% url 'index' %}">
+            <span class="menu-icon">
+              <i class="mdi mdi-home-variant"></i>
+            </span>
+            <span class="menu-title">Home</span>
+          </a>
+        </li>
+         <!-- <li class="nav-item menu-items">
+          <a class="nav-link" href="{% url 'calendar' year=current_year month=current_month %}">
+            <span class="menu-icon">
+              <i class="mdi mdi-speedometer"></i>
+            </span>
+            <span class="menu-title">Calender</span>
+          </a>
+        </li>  -->
+       
+        <li class="nav-item menu-items">
+          <a class="nav-link" data-bs-toggle="collapse" href="#roadmap-menu" aria-expanded="false" aria-controls="roadmap-menu">
+            <span class="menu-icon">
+              <i class="mdi mdi-laptop"></i>
+            </span>
+            <span class="menu-title">Roadmap</span>
+            <i class="menu-arrow"></i>
+          </a>
+          <div class="collapse" id="roadmap-menu">
+            <ul class="nav flex-column sub-menu">
+              <li class="nav-item"><a class="nav-link" href="{% url 'create_roadmap' %}">Make Roadmap</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'roadmap_list' %}">View Roadmaps</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li class="nav-item menu-items">
+          <a class="nav-link" data-bs-toggle="collapse" href="#plans-menu" aria-expanded="false" aria-controls="plans-menu">
+            <span class="menu-icon">
+              <i class="mdi mdi-laptop"></i>
+            </span>
+            <span class="menu-title">Plans</span>
+            <i class="menu-arrow"></i>
+          </a>
+          <div class="collapse" id="plans-menu">
+            <ul class="nav flex-column sub-menu">
+              <li class="nav-item"><a class="nav-link" href="{% url 'addstudyplan' %}">Add Your Plan</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'studyplan' %}">View Plans</a></li>
+            </ul>
+          </div>
+        </li>
+        
+
+
+        <li class="nav-item menu-items">
+          <a class="nav-link" href="{% url 'subjectlist' %}">
+            <span class="menu-icon">
+              <i class="mdi mdi-playlist-play"></i>
+            </span>
+            <span class="menu-title">Notes</span>
+          </a>
+        </li>
+        <li class="nav-item menu-items">
+          <a class="nav-link" href="{% url 'instructions' %}">
+            <span class="menu-icon">
+              <i class="mdi mdi-table-large"></i>
+            </span>
+            <span class="menu-title">Assessment</span>
+          </a>
+        </li>
+        <li class="nav-item menu-items">
+          <a class="nav-link" href="{% url 'monthlyprogress' %}">
+            <span class="menu-icon">
+              <i class="mdi mdi-table-large"></i>
+            </span>
+            <span class="menu-title">Progress</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Navbar -->
+    <div class="container-fluid page-body-wrapper">
+      <nav class="navbar p-0 fixed-top d-flex flex-row">
+        <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+          <div class="logo-mini">P l a n i t</div>
+        </div>
+
+        <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+          <button class="navbar-toggler navbar-toggler align-self-center sidebar-toggler" type="button">
+            {% comment %} <span class="mdi mdi-menu"></span> {% endcomment %}
+          </button>
+          <ul class="navbar-nav w-100">
+            <li class="nav-item w-100">
+              <form class="nav-link mt-2 mt-md-0 d-none d-lg-flex search">
+                <!-- Placeholder for search input -->
+              </form>
+            </li>
+          </ul>
+          {% comment %} <ul class="navbar-nav navbar-nav-right">
+            <li class="nav-item d-none d-lg-block">
+              <a href="{% url 'createnote' %}" class="nav-link btn btn-success create-new-button">+ Create Notes</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link" id="profileDropdown" href="#" data-toggle="dropdown">
+                <div class="navbar-profile">
+                  <!-- <img class="img-xs rounded-circle" src="{{ profile.image.url }}" alt=""> -->
+                  {% if profile.image %}
+                  <img src="{{ profile.image.url }}" alt="Profile Image" class="profile-image">
+                {% else %}
+                  <img src="{% static 'images/img/default.jpg' %}" alt="Default Profile Image" class="profile-image">
+                {% endif %}
+                  <p class="mb-0 d-none d-sm-block navbar-profile-name">{{ profile.user.username }}</p>
+                  <i class="mdi mdi-menu-down d-none d-sm-block"></i>
+                </div>
+              </a>
+              <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+                <a class="dropdown-item preview-item" href="{% url 'logout' %}">
+                  <div class="preview-thumbnail">
+                    <div class="preview-icon bg-dark rounded-circle">
+                      <i class="mdi mdi-logout text-danger"></i>
+                    </div>
+                  </div>
+                  <div class="preview-item-content">
+                    <p class="preview-subject mb-1">Log out</p>
+                  </div>
+                </a>
+              </div>
+            </li>
+          </ul> {% endcomment %}
+          <ul class="navbar-nav navbar-nav-right">
+  <!-- Sidebar Toggle Button (for small screens) -->
+  <li class="nav-item d-lg-none">
+    <button class="nav-link btn " id="sidebarDropdownBtn">
+      <i class="mdi mdi-menu"></i> 
+    </button>
+    <div id="sidebarDropdown" class="dropdown-menu">
+      <a class="dropdown-item" href="{% url 'index' %}">Home</a>
+      <!-- <a class="dropdown-item" href="{% url 'calendar' year=current_year month=current_month %}">Calender</a> -->
+      <a class="dropdown-item" href="{% url 'addstudyplan' %}">Add Your Plan</a>
+      <a class="dropdown-item" href="{% url 'studyplan' %}">View Plans</a>
+      <a class="dropdown-item" href="{% url 'subjectlist' %}">Notes</a>
+      <a class="dropdown-item" href="{% url 'instructions' %}">Assessment</a>
+      <a class="dropdown-item" href="{% url 'monthlyprogress' %}">Progress</a>
+    </div>
+  </li>
+
+  <li class="nav-item ">
+   
+  </li>
+  
+  
+
+
+
+
+
+
+
+
+<span style="margin: 0 8px;">|</span>
+
+
+
+
+  <li class="nav-item dropdown">
+    <a class="nav-link" id="profileDropdown" href="#" data-bs-toggle="dropdown">
+      <div class="navbar-profile">
+        <img class="img-xs rounded-circle" 
+     src="{% if profile.image %}{{ profile.image.url }}{% else %}{{ MEDIA_URL }}profile_images/default.jpeg{% endif %}" 
+     >
+
+        <p class="mb-0 d-none d-sm-block navbar-profile-name">{{ profile.user.username }}</p>
+        <i class="mdi mdi-menu-down d-none d-sm-block"></i>
+      </div>
+    </a>
+    <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+      <a class="dropdown-item preview-item" href="{% url 'logout' %}">
+        <div class="preview-thumbnail">
+          <div class="preview-icon bg-dark rounded-circle">
+            <i class="mdi mdi-logout text-danger"></i>
+          </div>
+        </div>
+        <div class="preview-item-content">
+          <p class="preview-subject mb-1">Log out</p>
+        </div>
+      </a>
+    </div>
+  </li>
+</ul>
+
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            
+
+            <div class="col-md-8 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <div class="dashboard">
+                    <p class="welcome">Welcome, {{ user_name }}!</p>
+                
+                    {% if next_quote %}
+                        <div class="quote">"{{ next_quote.text }}"</div>
+                        {% if next_quote.author %}
+                            <div class="author">- {{ next_quote.author }}</div>
+                        {% endif %}
+                    {% else %}
+                        <div class="quote">No quotes available. Add some to the database!</div>
+                    {% endif %}
+                </div>
+                
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 grid-margin stretch-card">
+                <div class="card">
+                    
+                  <div class="todo">
+                    <a href="{% url 'todolist' %}" id="head3">
+                      <h3>To-Do List</h3>
+                    </a>
+                    <form method="POST" class="form-section">
+                      {% csrf_token %}
+                      <input type="text" name="task" placeholder="Enter task..." class="task-input">
+                      <button type="submit" class="add-button">Add</button>
+                    </form>
+                    <!-- <ul class="task-list">
+                      {% for task in tasks %}
+                      <li class="task-list-item">
+                        <div class="task-label">
+                          <form method="GET" action="{% url 'index' %}">
+                            <input type="hidden" name="action" value="toggle">
+                            <input type="hidden" name="task_id" value="{{ task.id }}">
+                            <input class="task-checkbox" type="checkbox" name="completed" {% if task.is_completed %}checked{% endif %} onchange="this.form.submit()">
+                          </form>
+                          <p class="task-text {% if task.is_completed %}completed{% endif %}">{{ task.task }}</p>
+                        </div>
+                        <a href="{% url 'index' %}?action=delete&task_id={{ task.id }}" class="remove-task">&times;</a>
+                      </li>
+                      {% empty %}
+                      <li>No tasks available</li>
+                      {% endfor %}
+                    </ul> -->
+                    <ul class="task-list">
+                      {% for task in tasks %}
+                      <li class="task-list-item">
+                          <div class="task-label">
+                              <form method="GET" action="{% url 'index' %}">
+                                  <input type="hidden" name="action" value="toggle">
+                                  <input type="hidden" name="task_id" value="{{ task.id }}">
+                                  <input class="task-checkbox" type="checkbox" name="completed" 
+                                      {% if task.is_completed %}checked{% endif %} 
+                                      onchange="this.form.submit()">
+                              </form>
+                              <p class="task-text {% if task.is_completed %}completed{% endif %}">
+                                  {{ task.task }}
+                              </p>
+                              <a href="{% url 'index' %}?action=delete&task_id={{ task.id }}" class="remove-task">&times;</a>
+                          </div>
+                          <small class="task-time">Created on: {{ task.created_at|date:"F d, Y H:i A" }}</small>
+                      </li>
+                      {% empty %}
+                      <li>No tasks available</li>
+                      {% endfor %}
+                  </ul>
+                  
+                  
+
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+
+        <footer class="footer"></footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plugins and Scripts -->
+  <script src="{% static 'vendors/js/vendor.bundle.base.js' %}"></script>
+  <script src="{% static 'js/off-canvas.js' %}"></script>
+  <script src="{% static 'js/hoverable-collapse.js' %}"></script>
+  <script src="{% static 'js/misc.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sidebar Toggle Script
+    document.querySelector('.sidebar-toggler').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('sidebar-open');
+    });
+   
+  document.getElementById('sidebarDropdownBtn').addEventListener('click', function () {
+    var dropdown = document.getElementById('sidebarDropdown');
+    dropdown.classList.toggle('show');
+  });
+
+  // Close the dropdown when clicking outside
+  document.addEventListener('click', function (event) {
+    var dropdown = document.getElementById('sidebarDropdown');
+    var button = document.getElementById('sidebarDropdownBtn');
+    if (!dropdown.contains(event.target) && !button.contains(event.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+
+
+
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        let bellBtn = document.getElementById("bellBtn");
+        let notificationDropdown = document.getElementById("notificationDropdown");
+
+        // Toggle dropdown when clicking the bell
+        bellBtn.addEventListener("click", function (event) {
+            event.stopPropagation(); // Prevent click from closing immediately
+            notificationDropdown.style.display = (notificationDropdown.style.display === "block") ? "none" : "block";
+        });
+
+        // Hide dropdown when clicking outside
+        document.addEventListener("click", function (event) {
+            if (!notificationDropdown.contains(event.target) && event.target !== bellBtn) {
+                notificationDropdown.style.display = "none";
+            }
+        });
+
+        // Prevent closing when clicking inside the dropdown
+        notificationDropdown.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+    });
+
+
+
+
+
+  </script>
+  <script>
+    const socket = new WebSocket("ws://127.0.0.1:8000/ws/notifications/");
+
+    socket.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+        alert("🔔 Notification: " + data.message);
+    };
+
+    socket.onclose = function(event) {
+        console.log("WebSocket closed:", event);
+    };
+</script>
+
+
+
+
+</body>
+
+
+
+</html>

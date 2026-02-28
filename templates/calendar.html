@@ -1,0 +1,506 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - {{ month_name }} {{ year }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #001b29;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 50px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            /* Adjusts spacing between buttons and month name */
+            margin-bottom: 10px;
+        }
+
+        .nav h2 {
+            font-size: 24px;
+            color: white;
+            margin: 0;
+        }
+
+        .nav-btn {
+            background: #00bfff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 50%;
+            font-size: 18px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #008cff;
+        }
+
+
+        .calendar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Calendar styling */
+        .calendar {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+
+            background: #012b3b;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 238, 255, 0.5);
+        }
+
+        /* Event List Styling */
+        .event-list {
+            flex: 0.8;
+            background: #012b3b;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0, 238, 255, 0.5);
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .day {
+            background-color: #013b4c;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .day:hover {
+            background-color: #0ef;
+            color: #001b29;
+            font-weight: bold;
+        }
+
+        .event-day {
+            background-color: red;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 50%;
+        }
+
+        .current-day {
+            background-color: #0ef !important;
+            color: #001b29 !important;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #013b4c;
+            padding: 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+            box-shadow: 0px 2px 8px rgba(0, 238, 255, 0.4);
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+        }
+
+        .delete-btn {
+            background-color: #ff3b3b;
+            color: white;
+        }
+
+        /* Popup Overlay */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 27, 41, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Popup Box */
+        .popup {
+            background: #012b3b;
+            padding: 25px;
+            border-radius: 12px;
+            color: white;
+            width: 350px;
+            box-shadow: 0px 4px 12px rgba(0, 238, 255, 0.5);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        /* Popup Title */
+        .popup h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: #0ef;
+        }
+
+        /* Close Button */
+        .popup .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #ff3b3b;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .popup .close-btn:hover {
+            color: white;
+        }
+
+        /* Form Styling */
+        .popup form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Labels */
+        .popup label {
+            text-align: left;
+            font-size: 16px;
+        }
+
+        /* Input Fields */
+        .popup input {
+            padding: 10px;
+            border: 1px solid #0ef;
+            background: #013b4c;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .popup input:focus {
+            border-color: white;
+        }
+
+        /* Buttons */
+        .popup button {
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .popup button[type="submit"] {
+            background-color: #0ef;
+            color: #001b29;
+        }
+
+        .popup button[type="submit"]:hover {
+            background-color: white;
+            color: #001b29;
+        }
+
+        .popup button[type="button"] {
+            background-color: #ff3b3b;
+            color: white;
+        }
+
+        .popup button[type="button"]:hover {
+            background-color: white;
+            color: #ff3b3b;
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .back-button {
+            position: absolute;
+            top: 50px;
+            left: 100px;
+            font-size: 16px;
+            text-decoration: none;
+            color: black;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+            text-decoration: none;
+            box-shadow: 0 0 5px #0ef,
+                0 0 25px #0ef
+        }
+
+
+        .back-button:hover {
+            /* color: white;
+      background-color: #0056b3; */
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+                0 0 25px cyan, 0 0 50px cyan,
+                0 0 100px cyan, 0 0 200px cyan
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{% url 'index' %}" class="back-button">
+        Back
+    </a>
+    <h2>{{ year }}</h2>
+    <div class="nav">
+        <a href="{% url 'calendar' prev_year prev_month %}" class="nav-btn">&lt;</a>
+        <h2>{{ month_name }}</h2>
+        <a href="{% url 'calendar' next_year next_month %}" class="nav-btn">&gt;</a>
+    </div>
+
+    <div class="calendar-container">
+        <div class="calendar">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+            {% for day in month_days %}
+            {% if day == 0 %}
+            <div class="day hidden"></div>
+            {% else %}
+            <div class="day {% if day in event_dict %} event-day {% endif %} {% if current_day and day == current_day %} current-day {% endif %}"
+                onclick="openAddPopup({{ year }}, {{ month }}, {{ day }})">
+                {{ day }}
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="event-list">
+            <h3>Events This Month</h3>
+            {% for day, event in event_dict.items %}
+            <div class="event-item">
+                <span class="event-text"><strong>{{ day }}</strong>: {{ event.description }}</span>
+                <button class="edit-btn"
+                    onclick="openEditPopup({{ event.id }}, '{{ event.description }}')">Edit</button>
+                <button class="delete-btn" onclick="deleteEvent({{ event.id }})">Delete</button>
+            </div>
+            {% empty %}
+            <p>No events this month.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <!-- Add Event Popup -->
+    <div class="popup-overlay" id="addPopupOverlay">
+        <div class="popup">
+            <button class="close-btn" onclick="closeAddPopup()">✖</button>
+            <h3>Add Event - <span id="addPopupDate"></span></h3>
+            <form id="addEventForm" method="POST">
+                {% csrf_token %}
+                <input type="hidden" id="eventYear" name="year">
+                <input type="hidden" id="eventMonth" name="month">
+                <input type="hidden" id="eventDay" name="day">
+                <label>Description:</label>
+                <input type="text" id="eventDescription" name="description" required>
+                <button type="submit">Save</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Event Popup -->
+    <div class="popup-overlay" id="editPopupOverlay">
+        <div class="popup">
+            <button class="close-btn" onclick="closeEditPopup()">✖</button>
+            <h3>Edit Event</h3>
+            <form id="editEventForm">
+                {% csrf_token %}
+                <input type="hidden" id="editEventId">
+                <label>Description:</label>
+                <input type="text" id="editEventDescription" required>
+                <button type="submit">Update</button>
+
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        function openAddPopup(year, month, day) {
+            document.getElementById("addPopupOverlay").style.display = "block";
+            document.getElementById("addPopupDate").innerText = `${year}/${month}/${day}`;
+            document.getElementById("eventYear").value = year;
+            document.getElementById("eventMonth").value = month;
+            document.getElementById("eventDay").value = day;
+        }
+        function closeAddPopup() {
+            document.getElementById("addPopupOverlay").style.display = "none";
+        }
+
+        function openEditPopup(eventId, description) {
+            document.getElementById("editPopupOverlay").style.display = "block";
+            document.getElementById("editEventId").value = eventId;
+            document.getElementById("editEventDescription").value = description;
+        }
+        function closeEditPopup() {
+            document.getElementById("editPopupOverlay").style.display = "none";
+        }
+
+        document.getElementById("editEventForm").addEventListener("submit", function (e) {
+    e.preventDefault();  // Prevent default form submission
+
+    const eventId = document.getElementById("editEventId").value;
+    const newDescription = document.getElementById("editEventDescription").value;
+
+    fetch("{% url 'edit_event' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: JSON.stringify({ event_id: eventId, description: newDescription })
+    })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Event updated successfully!");
+                location.reload();
+            } else {
+                console.error("Error:", data.error);
+                alert("Error: " + data.error);
+            }
+        })
+        .catch(error => console.error("Fetch error:", error));
+});
+
+
+        function deleteEvent(eventId) {
+    fetch("{% url 'delete_event' %}", {  // Ensure this URL is correct
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": "{{ csrf_token }}"  // Ensure CSRF token is included
+        },
+        body: JSON.stringify({ event_id: eventId })  // Send data as JSON
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Event deleted successfully!");
+            location.reload();  // Refresh page
+        } else {
+            console.error("Error:", data.error);
+            alert("Error: " + data.error);
+        }
+    })
+    .catch(error => console.error("Fetch error:", error));
+}
+
+        // Ensure popups are hidden on page load
+        window.onload = function () {
+            document.getElementById("addPopupOverlay").style.display = "none";
+            document.getElementById("editPopupOverlay").style.display = "none";
+        };
+
+        function openAddPopup(year, month, day) {
+            document.getElementById("addPopupOverlay").style.display = "flex";
+            document.getElementById("addPopupDate").innerText = `${year}/${month}/${day}`;
+            document.getElementById("eventYear").value = year;
+            document.getElementById("eventMonth").value = month;
+            document.getElementById("eventDay").value = day;
+        }
+
+        function closeAddPopup() {
+            document.getElementById("addPopupOverlay").style.display = "none";
+        }
+
+        function openEditPopup(eventId, description) {
+            document.getElementById("editPopupOverlay").style.display = "flex";
+            document.getElementById("editEventId").value = eventId;
+            document.getElementById("editEventDescription").value = description;
+        }
+
+        function closeEditPopup() {
+            document.getElementById("editPopupOverlay").style.display = "none";
+        }
+
+        // Prevent form resubmission issue on refresh
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject.name }}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #001b29;
+            color: #0ef;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: white;
+            font-weight:bolder;
+            
+        }
+
+        .note-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .note-list li {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin: 10px auto;
+            width: 50%;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 238, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row;
+        }
+
+        .note-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #0ef;
+            text-align: left;
+        }
+        .note-title a{
+            text-decoration: none;
+            color:#0ef;
+        }
+        .note-date {
+            font-size: 14px;
+            color: #bbb;
+            text-align: right;
+        }
+
+        a.button {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        a.button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+
+        .add-note-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .back-button {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+        }
+    </style>
+</head>
+<body>
+<a href="{% url 'subjectlist' %}" class="button back-button">Back</a>
+    <h1>{{ subject.name }}</h1>
+    <a href="{% url 'addnote' subject.id %}" class="button add-note-button">+ Add Note</a>
+    <ul class="note-list">
+        {% for note in notes %}
+        <li>
+             <div class="note-title"><a href="{% url 'notedetail' note.id %}" >{{ note.title }}</a></div>
+            <div class="note-date"> {{ note.created_at }}</div>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Note for {{ subject.name }}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #001b29;
+            color: #0ef;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 238, 255, 0.2);
+            width: 50%;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.64);
+            color: black;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .add-button {
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .add-button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            position: absolute;
+            top: 20px;
+        }
+        .back-button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+       
+    </style>
+</head>
+<body>
+
+      <a href="javascript:history.back()" class="button back-button">Back</a>
+    <h1>Add Note for {{ subject.name }}</h1>
+    <form method="post">{% csrf_token %}
+        <input type="text" name="title" placeholder="Enter note title" required>
+        <textarea name="content" placeholder="Enter note content" required></textarea>
+        <button type="submit" class="add-button">Add</button>
+    </form>
+</body>
+</html>

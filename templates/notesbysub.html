@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>{{ subject.name }}</h2>
+<a href="{% url 'add_note' subject.id %}">Add Note</a>
+<ul>
+    {% for note in notes %}
+        <li>
+            <a href="{% url 'note_detail' note.id %}">{{ note.title }}</a> - {{ note.created_at }}
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

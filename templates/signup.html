@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'poppins', sans-serif;
+    }
+
+    body {
+      color: rgb(248, 246, 246);
+    }
+
+    .login {
+      width: 100%;
+      justify-content: space-between;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 70px 10% 0;
+      background-color: #001b29;
+      justify-content: center;
+    }
+
+    .logincard {
+      background-color: transparent;
+      padding: 30px;
+      font-size: 13px;
+      font-weight: 13px;
+      border-right: 10px;
+      border-radius: 20px;
+      transition: background 0.5s, transform 0.5s;
+      box-shadow: 1px 1px 20px #012290f7,
+        1px 1px 40px #0053b8f7
+    }
+
+    .cardbody {
+      flex: 1 1 auto;
+      min-height: 1px;
+      padding: 1.75rem 1.5625rem;
+      padding-top: 1rem;
+    }
+
+    .cardtitle {
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+      margin-bottom: 1.125rem;
+      text-transform: capitalize;
+    }
+
+    .formgroup {
+      margin-bottom: 1rem;
+    }
+
+    .formcontrol {
+      display: block;
+      width: 100%;
+      height: 2.875rem;
+      padding: 0.56rem 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1;
+      color:rgb(255, 255, 255);
+      background-color: #2A3038;
+      background-clip: padding-box;
+      border: 1px solid #2c2e33;
+      border-radius: 2px;
+    }
+
+    .logbtn {
+      width: 100%;
+      display: inline-block;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      text-align: center;
+    }
+
+    .logbtn:hover {
+      
+      transform: scale(1.05);
+      box-shadow: 0 0 5px cyan,
+            0 0 5px cyan,0 0 30px cyan,
+            0 0 60px cyan,0 0 80px cyan
+    }
+
+    .logbtn:active {
+      background-color: #0ef;
+      transform: scale(0.98);
+    }
+
+    .signup {
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 30px;
+      margin-bottom: 0;
+    }
+
+    .back-button {
+      position: absolute;
+      top: 50px;
+      left: 100px;
+      font-size: 16px;
+      text-decoration: none;
+      color: black;
+      background: linear-gradient(90deg, #0ef, #00aaff);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s, color 0.3s;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      /* color: white;
+      background-color: #0056b3; */
+      text-decoration: none;
+      box-shadow: 0 0 5px cyan,
+            0 0 5px cyan,0 0 30px cyan,
+            0 0 60px cyan,0 0 80px cyan
+    }
+  </style>
+</head>
+
+<body>
+  <section class="login">
+    <a href="{% url 'login' %}" class="back-button">Back</a>
+    <div class="logincard">
+      <div class="cardbody">
+        <h3 class="cardtitle">Sign Up</h3>
+        <form method="post" action="{% url 'signup' %}">
+          {% csrf_token %}
+          <div class="formgroup">
+            <label for="username">Username</label>
+            <input type="text" class="formcontrol" name="username" id="username" required>
+          </div>
+          <div class="formgroup">
+            <label for="email">Email</label>
+            <input type="email" class="formcontrol" name="email" id="email" required>
+          </div>
+          <div class="formgroup">
+            <label for="password">Password</label>
+            <input type="password" class="formcontrol" name="password" id="password" required>
+          </div>
+          <div class="textcenter">
+            <button type="submit" class="logbtn">Sign Up</button>
+          </div>
+          <p class="signup">Already have an Account?<a href="{% url 'login' %}"> Login</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>

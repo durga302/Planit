@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ note.title }}</title>
+    <style>
+        /* General Page Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001b29; /* Page background color */
+            color: #0ef; /* Font color */
+        }
+
+        .container {
+            position: relative;
+            width: auto;
+            max-width: 90%;
+            margin: 100px auto 50px auto; /* Increased top margin to leave space for the back button */
+            padding: 20px;
+            background-color: #003545; /* Slightly lighter for contrast */
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 4px 8px rgba(0, 238, 255, 0.2); /* Subtle glow effect */
+            overflow: hidden;
+            word-wrap: break-word; /* Handles long text */
+            overflow-wrap: break-word; /* Ensures proper wrapping */
+            line-height: 1.6; /* Improves readability */
+            
+        }
+
+        h1 {
+            color: rgb(255, 255, 255); /* Font color for heading */
+        }
+
+        .note-date {
+            color: #0ef; /* Font color for date */
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .note-content{
+            color: aliceblue;
+            font-size: 20px;
+        }
+
+        /* Back Button Styling */
+        .back-button {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #001b29;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            padding: 10px 15px;
+            border: 1px solid #0ef;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 238, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+        
+        /* Delete Button Styling */
+        .delete-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #001b29;
+            color: #0ef;
+            border: 1px solid #0ef;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+        }
+
+        .delete-button:hover {
+            text-decoration: none;
+            box-shadow: 0 0 5px cyan,
+            0 0 25px cyan,0 0 50px cyan,
+            0 0 100px cyan,0 0 200px cyan
+        }
+
+        .delete-button svg {
+            width: 20px;
+            height: 20px;
+            fill: #0ef;
+        }
+
+        .delete-button:hover svg {
+            fill: #001b29;
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="{% url 'subjectnotes' subject.id %}" class="back-button">
+        
+        Back
+    </a>
+
+    <!-- Note Container -->
+    <div class="container">
+        <!-- Delete Button -->
+        <a href="{% url 'notedelete' note.id %}" class="delete-button">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path d="M112 112l20 320c.95 18.49 14.4 32 32 32h184c17.67 0 30.87-13.51 32-32l20-320" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+                <path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M80 112h352"/>
+                <path d="M192 112V72h0a23.93 23.93 0 0124-24h80a23.93 23.93 0 0124 24h0v40M256 176v224M184 176l8 224M328 176l-8 224" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"/>
+            </svg>
+        </a>
+
+        <h2>{{ note.title }}</h2>
+<p>{{ note.content }}</p>
+<p>Created at: {{ note.created_at }}</p>
+    </div>
+</body>
+</html>

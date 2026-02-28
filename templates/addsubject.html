@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Subject</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #001b29;
+            color: #0ef;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 238, 255, 0.2);
+        }
+
+        h1 {
+            color: white;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+
+        
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #0ef, #00aaff);
+            color: #001b29;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            position: absolute;
+            top: 20px;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 36px;
+            left: 86px;
+        }
+        .button:hover {
+            box-shadow: 0 0 5px cyan, 0 0 25px cyan, 0 0 50px cyan;
+        }
+    </style>
+</head>
+<body>
+<a href="{% url 'subjectlist' %}" class="button back-button">Back</a>
+    <div class="container">
+        <h1>Add Subject</h1>
+        <form method="post">{% csrf_token %}
+            <input type="text" name="name" placeholder="Enter subject name" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+</body>
+</html>
